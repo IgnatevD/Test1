@@ -2,6 +2,7 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
+import Link from 'next/link';
 
 import { deleteError } from '@/components/Error/Error';
 import type { INote } from '@/types/note';
@@ -49,12 +50,20 @@ export default function NoteList({ notes }: INoteListProps) {
           </p>
           <div className={css.footer}>
             <span className={css.tag}>{note.tag}</span>
-            <button
-              className={css.button}
-              onClick={() => deleteMutation.mutate(note.id)}
-            >
-              Delete
-            </button>
+            <div className={css.actions}>
+              <Link href={`/notes/${note.id}`}>
+                <button className={css.detailsButton}>
+                  Детальніше
+                </button>
+              </Link>
+
+              <button
+                className={css.button}
+                onClick={() => deleteMutation.mutate(note.id)}
+              >
+                Delete
+              </button>
+            </div>
           </div>
         </li>
       ))}

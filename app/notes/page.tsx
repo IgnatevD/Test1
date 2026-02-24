@@ -2,6 +2,8 @@
 import { QueryClient, dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { fetchNotes } from '@/lib/api';
 import NotesClient from '@/app/notes/Notes.client';
+import Header from '@/components/Header/Header';
+import Footer from '@/components/Footer/Footer';
 
 export default async function NotesPage() {
   const queryClient = new QueryClient();
@@ -14,7 +16,9 @@ export default async function NotesPage() {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
+      <Header />
       <NotesClient />
+      <Footer />
     </HydrationBoundary>
   );
 }

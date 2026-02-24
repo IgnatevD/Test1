@@ -1,0 +1,99 @@
+.footer {
+  padding: 20px 20px;
+  background: rgba(17, 24, 39, 0.95);
+  color: #e5e7eb;
+}
+
+/* контейнер */
+.content {
+  max-width: 100%;
+  margin: 0 auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+/* левая часть */
+.copy {
+  font-size: 0.95rem;
+  color: #9ca3af;
+}
+
+.copy span {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* правая часть */
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.dev {
+  font-size: 0.95rem;
+  color: #d1d5db;
+}
+
+/* контакты */
+.contacts {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* ссылки */
+.contactLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  text-decoration: none;
+  color: #c7d2fe;
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.contactLink svg {
+  font-size: 1.1rem;
+}
+
+/* hover анимация */
+.contactLink:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* линия сверху (разделитель страницы) */
+.footer::before {
+  content: '';
+  display: block;
+  height: 1px;
+  width: 100%;
+  margin-bottom: 30px;
+  background: linear-gradient(90deg, transparent, #4f46e5, transparent);
+}
+
+/* ===== Мобильная версия ===== */
+
+@media (max-width: 700px) {
+  .content {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .right {
+    align-items: center;
+  }
+
+  .contacts {
+    justify-content: center;
+  }
+}

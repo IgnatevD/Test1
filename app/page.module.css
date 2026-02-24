@@ -1,15 +1,102 @@
-.container {
-  max-width: 900px;
-  margin: 0 auto;
+/* Общий фон с градиентом и плавной анимацией */
+.main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+  background-size: 400% 400%;
+  animation: gradientAnimation 15s ease infinite;
   padding: 40px;
 }
 
-.title {
-  font-size: 36px;
+/* Анимация градиента */
+@keyframes gradientAnimation {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Контейнер */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+/* Иконка заметки */
+.iconWrapper {
   margin-bottom: 20px;
 }
 
+.icon {
+  font-size: 5rem;
+  color: #fff;
+  animation: bounce 2s infinite;
+}
+
+/* Анимация "подпрыгивания" */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Заголовок */
+.title {
+  font-size: 4rem;
+  margin-bottom: 25px;
+  color: #fff;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 2.5rem;
+  }
+}
+
+/* Описание */
 .description {
-  font-size: 18px;
-  line-height: 1.6;
+  font-size: 1.35rem;
+  line-height: 1.8;
+  color: #e0e7ff;
+  margin-bottom: 15px;
+  max-width: 700px;
+}
+
+@media (max-width: 600px) {
+  .description {
+    font-size: 1.3rem;
+  }
+}
+
+/* Кнопка */
+.button {
+  margin-top: 30px;
+  padding: 16px 36px;
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: #fff;
+  background: #facc15;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.button:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  background: #f97316;
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
