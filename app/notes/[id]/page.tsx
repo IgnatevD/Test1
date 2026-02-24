@@ -1,7 +1,7 @@
 import axios from 'axios';
 import css from './NotePage.module.css';
 
-interface NotePageProps {
+interface INotePageProps {
   params: Promise<{ id: string }>;
 }
 
@@ -20,7 +20,7 @@ async function getNote(id: string) {
   return data;
 }
 
-export default async function NotePage({ params }: NotePageProps) {
+export default async function NotePage({ params }: INotePageProps) {
   const { id } = await params;
 
   const note = await getNote(id);
