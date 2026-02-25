@@ -1,0 +1,41 @@
+.list {
+  display: grid;
+  grid-template-columns: 1fr; /* теперь список вертикальный */
+  gap: 8px;
+  padding: 0;
+  margin-top: 20px;
+  list-style: none;
+}
+
+.listItem {
+  color: #e9f6ec;
+}
+
+.title {
+  padding: 5px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+  color: #e3e9ee;
+}
+
+.link {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  font-size: 16px;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  background-color: #4f555d;
+  border: none;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.link:hover {
+  cursor: pointer;
+  background-color: #9ca8b9;
+  color: #4f555d;
+}

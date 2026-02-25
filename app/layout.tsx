@@ -8,16 +8,30 @@ export const metadata = {
   description: 'NoteHub application',
 };
 
-export default function RootLayout({ children }: {
+export default function RootLayout({ children, modal }: {
   children: React.ReactNode;
+  modal: React.ReactNode;
 }) {
   return (
     <html lang="en">
       <body>
         <TanStackProvider>
-          <Header />
-          {children}
-          <Footer />
+          <div
+            id="root-layout"
+            style={{
+              display: 'flex', flexDirection: 'column', height: '100vh',
+            }}
+          >
+            <Header />
+            <main style={{
+              flex: 1, overflowY: 'auto',
+            }}
+            >
+              {children}
+            </main>
+            {modal}
+            <Footer />
+          </div>
         </TanStackProvider>
       </body>
     </html>

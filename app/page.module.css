@@ -1,10 +1,11 @@
-/* Общий фон с градиентом и плавной анимацией */
+
 .main {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+  background: #333;
   background-size: 400% 400%;
+  height: 68vh;
   animation: gradientAnimation 15s ease infinite;
   padding: 40px;
 }
@@ -77,17 +78,16 @@
 
 /* Кнопка */
 .button {
-  margin-top: 30px;
-  padding: 16px 36px;
-  font-size: 1.55rem;
+  margin-top: 20px;
+  padding: 12px 25px;
+  font-size: 1.3rem;
   font-weight: 400;
   color: #fff;
-  background: #facc15;
+  background: #d2aa11;
   border: none;
   border-radius: 15px;
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
 .button:hover {

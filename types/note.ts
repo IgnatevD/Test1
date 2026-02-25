@@ -1,5 +1,5 @@
 // types/note.ts
-export interface INote {
+export interface Note {
   id: string;
   title: string;
   content: string;
@@ -8,8 +8,8 @@ export interface INote {
   updatedAt: string;
 }
 
-export interface INotesResponse {
-  notes: INote[];
+export interface NoteListResponse {
+  notes: Note[];
   totalPages: number;
   totalCount: number;
 }

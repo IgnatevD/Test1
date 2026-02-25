@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { INote, INotesResponse } from '@/types/note';
+import type { Note, NoteListResponse } from '@/types/note';
 
 const token = process.env.NOTEHUB_TOKEN;
 
@@ -14,8 +14,8 @@ export async function fetchNotes(
   page = 1,
   search = '',
   perPage = 10,
-): Promise<INotesResponse> {
-  const { data } = await api.get<INotesResponse>('/notes', {
+): Promise<NoteListResponse> {
+  const { data } = await api.get<NoteListResponse>('/notes', {
     params: {
       page,
       perPage,
@@ -28,16 +28,60 @@ export async function fetchNotes(
   return data;
 }
 
-export async function createNote(
-  body: Omit<INote, 'id' | 'createdAt' | 'updatedAt'>,
-): Promise<INote> {
-  const { data } = await api.post<INote>('/notes', body);
+export const getNotes = async (tag?: string) => {
+  const res = await api.get<NoteListResponse>('/notes', {
+    params: {
+      ...(tag && {
+        tag,
+      }),
+    },
+  });
+
+  return res.data;
+};
+
+export type Category = {
+  id: string;
+  name: string;
+  description: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export const getCategories = (): Category[] => [
+  {
+    id: 'Work', name: 'Work', description: 'Work notes',
+  },
+  {
+    id: 'Personal', name: 'Personal', description: 'Personal notes',
+  },
+  {
+    id: 'Meeting', name: 'Meeting', description: 'Meeting notes',
+  },
+  {
+    id: 'Shopping', name: 'Shopping', description: 'Shopping notes',
+  },
+  {
+    id: 'Todo', name: 'Todo', description: 'Todo notes',
+  },
+];
+
+export async function getSingleNote(id: string): Promise<Note> {
+  const { data } = await api.get<Note>(`/notes/${id}`);
 
   return data;
 }
 
-export async function deleteNote(id: string): Promise<INote> {
-  const { data } = await api.delete<INote>(`/notes/${id}`);
+export async function createNote(
+  body: Omit<Note, 'id' | 'createdAt' | 'updatedAt'>,
+): Promise<Note> {
+  const { data } = await api.post<Note>('/notes', body);
+
+  return data;
+}
+
+export async function deleteNote(id: string): Promise<Note> {
+  const { data } = await api.delete<Note>(`/notes/${id}`);
 
   return data;
 }

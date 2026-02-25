@@ -1,29 +1,14 @@
-import axios from 'axios';
+import { getSingleNote } from '@/lib/api';
 import css from './NotePage.module.css';
 
 interface INotePageProps {
   params: Promise<{ id: string }>;
 }
 
-const token = process.env.NOTEHUB_TOKEN;
-
-const api = axios.create({
-  baseURL: 'https://notehub-public.goit.study/api',
-  headers: {
-    Authorization: `Bearer ${token}`,
-  },
-});
-
-async function getNote(id: string) {
-  const { data } = await api.get(`/notes/${id}`);
-
-  return data;
-}
-
 export default async function NotePage({ params }: INotePageProps) {
   const { id } = await params;
 
-  const note = await getNote(id);
+  const note = await getSingleNote(id);
 
   return (
     <div className={css.container}>

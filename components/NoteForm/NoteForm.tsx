@@ -7,7 +7,7 @@ import * as Yup from 'yup';
 import toast from 'react-hot-toast';
 
 import Loader from '@/components/Loader/Loader';
-import type { INote } from '@/types/note';
+import type { Note } from '@/types/note';
 import css from './NoteForm.module.css';
 
 type NoteFormProps = {
@@ -44,7 +44,7 @@ export default function NoteForm({ onClose }: NoteFormProps) {
 
   // Мутация через Next.js API route
   const mutation = useMutation({
-    mutationFn: async (values: NoteFormValues): Promise<INote> => {
+    mutationFn: async (values: NoteFormValues): Promise<Note> => {
       const res = await fetch('/api/notes', {
         method: 'POST',
         headers: {

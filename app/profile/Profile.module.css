@@ -1,0 +1,41 @@
+/* components/Profile.module.css */
+
+.section {
+  height: 69vh;
+  padding: 30px;
+  background-color: #333;
+}
+
+.h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #f9f4f4;
+}
+
+.h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #f0ebeb;
+}
+
+.p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #f3ecec;
+}
+
+.link {
+  display: inline-block;
+  padding: 10px 15px;
+  background-color: #226ec5;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.link:hover {
+  background-color: #1853a1;
+}

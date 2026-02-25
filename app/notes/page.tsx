@@ -6,15 +6,16 @@ import NotesClient from '@/app/notes/Notes.client';
 export default async function NotesPage() {
   const queryClient = new QueryClient();
 
-  // Предзагрузка первых данных на сервере
   await queryClient.prefetchQuery({
     queryKey: ['notes', 1, ''],
     queryFn: () => fetchNotes(1, '', 12),
   });
 
+  const dehydratedState = dehydrate(queryClient);
+
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <NotesClient />
+      <NotesClient dehydratedState={dehydratedState} />
     </HydrationBoundary>
   );
 }

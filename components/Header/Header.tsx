@@ -1,33 +1,48 @@
-'use client';
+// components/Header/Header.tsx
 
 import Link from 'next/link';
-import { FaStickyNote } from 'react-icons/fa';
 import css from './Header.module.css';
 
-export default function Header() {
-  return (
-    <header className={css.header}>
-      <div className={css.inner}>
-        <Link href="/" className={css.logo}>
-          <FaStickyNote className={css.logoIcon} />
-          <span>NoteHub</span>
-        </Link>
+const Header = () => (
+  <header className={css.header}>
+    <Link href="/" aria-label="Home" className={css.headerLink}>
+      NoteHub
+    </Link>
 
-        <nav aria-label="Main Navigation">
-          <ul className={css.navigation}>
-            <li>
-              <Link href="/" className={css.navLink}>
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link href="/notes" className={css.navLink}>
-                Notes
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-  );
-}
+    <nav aria-label="Main Navigation">
+      <ul className={css.navigation}>
+        <li className={css.navigationItem}>
+          <Link href="/" className={css.navigationLink}>
+            Home
+          </Link>
+        </li>
+
+        <li className={css.navigationItem}>
+          <Link href="/notes" className={css.navigationLink}>
+            Notes
+          </Link>
+        </li>
+
+        <li className={css.navigationItem}>
+          <Link href="/notes/filter/all" className={css.navigationLink}>
+            Filter
+          </Link>
+        </li>
+
+        <li className={css.navigationItem}>
+          <Link href="/profile" className={css.navigationLink}>
+            Profile
+          </Link>
+        </li>
+
+        <li className={css.navigationItem}>
+          <Link href="/about" className={css.navigationLink}>
+            About
+          </Link>
+        </li>
+      </ul>
+    </nav>
+  </header>
+);
+
+export default Header;

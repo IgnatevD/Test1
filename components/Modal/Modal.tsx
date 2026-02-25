@@ -1,46 +1,30 @@
 'use client';
 
-import { createPortal } from 'react-dom';
-import { useEffect } from 'react';
-import type { ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
 import css from './Modal.module.css';
 
-interface ModalProps {
-    onClose: () => void;
-    children: ReactNode;
-}
+type Props = {
+  children: React.ReactNode;
+};
 
-export default function Modal({ onClose, children }: ModalProps) {
-  const handleBackDropClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget) {
-      onClose();
-    }
-  };
+const Modal = ({ children }: Props) => {
+  const router = useRouter();
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
+  const close = () => router.back();
 
-    document.addEventListener('keydown', handleKeyDown);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
-    };
-  }, [onClose]);
-
-  return createPortal(
-    <div
-      className={css.backdrop}
-      role="dialog"
-      aria-modal="true"
-      onClick={handleBackDropClick}
-    >
-      <div className={css.modal}>{children}</div>
-    </div>,
-    document.body,
+  return (
+    <div className={css.backdrop} onClick={close}>
+      <div
+        className={css.modal}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {children}
+        <button className={css.closeButton} onClick={close}>
+          Close
+        </button>
+      </div>
+    </div>
   );
-}
+};
+
+export default Modal;

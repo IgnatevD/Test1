@@ -1,0 +1,37 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import type { Note } from '@/types/note';
+import { deleteNote } from '@/lib/api';
+import { deleteError } from '@/components/Error/Error';
+import css from './NoteCard.module.css';
+
+interface NoteCardProps {
+  note: Note;
+}
+
+export default function NoteCard({ note }: NoteCardProps) {
+  const queryClient = useQueryClient();
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) => deleteNote(id),
+    onSuccess: () => queryClient.invalidateQueries({
+      queryKey: ['notes'],
+    }),
+    onError: () => deleteError(),
+  });
+
+  return (
+    <li className={css.listItem}>
+      <h2 className={css.title}>{note.title}</h2>
+      <p className={css.content}>{note.content}</p>
+      <div className={css.footer}>
+        <span className={css.tag}>{note.tag}</span>
+        <button
+          className={css.button}
+          onClick={() => deleteMutation.mutate(note.id)}
+        >
+          Delete
+        </button>
+      </div>
+    </li>
+  );
+}

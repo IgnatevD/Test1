@@ -1,0 +1,16 @@
+/* components/EditProfile.module.css */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #333;
+  height: 68vh;
+  animation: gradientAnimation 15s ease infinite;
+  padding: 40px;
+}
+
+.title {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #f8f0f0;
+}

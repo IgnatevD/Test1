@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { FaStickyNote } from 'react-icons/fa';
 import css from './page.module.css';
 
@@ -18,10 +17,6 @@ export default function HomePage() {
         <p className={css.description}>
           Write, edit, and browse your notes with a clean and modern interface.
         </p>
-
-        <Link href="/notes">
-          <button className={css.button}>Смотреть заметки</button>
-        </Link>
       </div>
     </main>
   );

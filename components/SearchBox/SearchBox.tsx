@@ -2,7 +2,6 @@
 
 import css from './SearchBox.module.css';
 
-// eslint-disable-next-line @typescript-eslint/naming-convention
 interface SearchBoxProps {
   value: string;
   onChange: (topic: string) => void;
