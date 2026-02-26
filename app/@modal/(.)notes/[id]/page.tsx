@@ -13,6 +13,8 @@ const NotePreview = async ({ params }: Props) => {
 
   const note = await getSingleNote(id);
 
+  console.log(note);
+
   return (
     <Modal>
       <NoteCard note={note} />

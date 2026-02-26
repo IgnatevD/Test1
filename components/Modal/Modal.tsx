@@ -14,14 +14,11 @@ const Modal = ({ children }: Props) => {
 
   return (
     <div className={css.backdrop} onClick={close}>
-      <div
-        className={css.modal}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {children}
+      <div className={css.modal} onClick={(e) => e.stopPropagation()}>
         <button className={css.closeButton} onClick={close}>
-          Close
+          ×
         </button>
+        {children}
       </div>
     </div>
   );

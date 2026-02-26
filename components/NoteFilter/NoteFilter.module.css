@@ -22,7 +22,6 @@
 
 .link {
   display: block;
-  width: 100%;
   padding: 6px 12px;
   font-size: 16px;
   color: #fff;
@@ -35,7 +34,6 @@
 }
 
 .link:hover {
-  cursor: pointer;
   background-color: #9ca8b9;
   color: #4f555d;
 }

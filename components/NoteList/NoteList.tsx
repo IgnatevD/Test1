@@ -5,14 +5,14 @@ import toast from 'react-hot-toast';
 import Link from 'next/link';
 
 import { deleteError } from '@/components/Error/Error';
-import type { INote } from '@/types/note';
+import type { Note } from '@/types/note';
 import css from './NoteList.module.css';
 
-interface INoteListProps {
-    notes: INote[];
+interface NoteListProps {
+    notes: Note[];
   }
 
-export default function NoteList({ notes }: INoteListProps) {
+export default function NoteList({ notes }: NoteListProps) {
   const queryClient = useQueryClient();
 
   const deleteMutation = useMutation({

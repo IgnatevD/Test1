@@ -15,6 +15,8 @@ const NotesByCategory = async ({ params }: Props) => {
 
   const response = await getNotes(category);
 
+  console.log(response);
+
   return (
     <div className={css.container}>
       <h1 className={css.title}>Notes List</h1>
